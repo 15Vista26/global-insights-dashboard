@@ -5,11 +5,12 @@ const connectDB = require("./config/db");
 const Insight = require("./models/Insight");
 
 dotenv.config();
-connectDB();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+connectDB();
 
 // Build filters object from query params
 const buildFilters = (query) => {
