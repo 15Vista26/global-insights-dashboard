@@ -7,7 +7,15 @@ const Insight = require("./models/Insight");
 dotenv.config();
 
 const app = express();
-app.use(cors());
+// app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://global-insights-dashboard.vercel.app/"
+  ],
+  credentials: true
+}));
+
 app.use(express.json());
 
 connectDB();
@@ -37,7 +45,7 @@ const buildFilters = (query) => {
 };
 
 // GET /api/insights?topic=oil&region=World&end_year=2018 ...
-app.get("/api/insights", async (req, res) => {
+app.get(`/api/insights`, async (req, res) => {
   try {
     const filters = buildFilters(req.query);
     const docs = await Insight.find(filters).limit(1000); // limit for safety
