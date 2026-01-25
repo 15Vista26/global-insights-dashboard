@@ -7,14 +7,15 @@ const Insight = require("./models/Insight");
 dotenv.config();
 
 const app = express();
-// app.use(cors());
-app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://global-insights-dashboard.vercel.app/"
-  ],
-  credentials: true
-}));
+app.use(cors());
+// app.use(cors({
+//   origin: [
+//     "http://localhost:5173",
+//     "https://global-insights-dashboard.vercel.app/"
+//   ],
+//   methods: ["GET", "POST"],
+//   credentials: true
+// }));
 
 app.use(express.json());
 
